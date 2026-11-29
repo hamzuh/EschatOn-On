@@ -6,7 +6,7 @@ extends Node
 @onready var viewport = $SubViewport
 var pos = 0
 
-var minigames: Array[PackedScene] = [load("res://Scenes/Minigames/xgame.tscn"), load("res://Scenes/Minigames/ygame.tscn")]
+var minigames: Array[PackedScene] = [load("res://Scenes/Minigames/Sneaking/SneakingMinigame.tscn"), load("res://Scenes/Minigames/xgame.tscn"), load("res://Scenes/Minigames/ygame.tscn")]
 var minigameNum = 0
 var currentGame: Node
 var on: bool = false

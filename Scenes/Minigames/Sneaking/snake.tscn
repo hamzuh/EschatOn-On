@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bidsypl3bo046"]
+
+[ext_resource type="Texture2D" uid="uid://befsh4rkoa0ok" path="res://Art/Minigames/Sneaking/snake/box.png" id="1_ilmk0"]
+[ext_resource type="Script" uid="uid://ghqtd63dlfxl" path="res://Scripts/Minigames/Sneaking/snake.gd" id="1_lb4ys"]
+[ext_resource type="Texture2D" uid="uid://2s54cw2y6o5p" path="res://Art/Minigames/Sneaking/snake/snake.png" id="2_lb4ys"]
+[ext_resource type="Texture2D" uid="uid://bueo6ms1es7h2" path="res://Art/Minigames/Sneaking/snake/walk1.png" id="3_moavn"]
+[ext_resource type="Texture2D" uid="uid://ot4mg5wqoh8" path="res://Art/Minigames/Sneaking/snake/walk2.png" id="4_8725g"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qlgep"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ilmk0")
+}],
+"loop": true,
+"name": &"box",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lb4ys")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_moavn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8725g")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s60gq"]
+size = Vector2(16, 26)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=210928755]
+script = ExtResource("1_lb4ys")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=441610745]
+sprite_frames = SubResource("SpriteFrames_qlgep")
+animation = &"box"
+frame_progress = 0.72040266
+offset = Vector2(0.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1524678328]
+shape = SubResource("RectangleShape2D_s60gq")

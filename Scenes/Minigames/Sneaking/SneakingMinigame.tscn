@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://vbow2tmmc6gm"]
+
+[ext_resource type="Script" uid="uid://dy3fj37tf53uf" path="res://Scripts/Minigames/sneakgame.gd" id="1_atm6a"]
+[ext_resource type="Texture2D" uid="uid://dsxxyi7t37v4i" path="res://Art/Minigames/Sneaking/map.png" id="2_q55ol"]
+[ext_resource type="PackedScene" uid="uid://bidsypl3bo046" path="res://Scenes/Minigames/Sneaking/snake.tscn" id="3_41hp8"]
+[ext_resource type="PackedScene" uid="uid://271uby3g20vq" path="res://Scenes/Minigames/Sneaking/hostage.tscn" id="4_q55ol"]
+
+[node name="Minigame" type="Node2D" unique_id=939911096]
+script = ExtResource("1_atm6a")
+metadata/_custom_type_script = "uid://c7at8ywhbdi3i"
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1961527371]
+position = Vector2(40, 130)
+texture = ExtResource("2_q55ol")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1102950804]
+
+[node name="snake" parent="." unique_id=210928755 instance=ExtResource("3_41hp8")]
+position = Vector2(160, 150)
+
+[node name="StaticBody2D" parent="." unique_id=623359060 instance=ExtResource("4_q55ol")]
+position = Vector2(160, 60)
+
+[connection signal="body_entered" from="StaticBody2D" to="." method="_on_static_body_2d_body_entered"]

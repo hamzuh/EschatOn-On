@@ -1,6 +1,9 @@
 extends Minigame
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("y") and not succeed:
-		end()
+	if event.is_action_pressed("y"):
+		print("weeeee")
 		succeed = true
+		end()
+	else:
+		print("guh")

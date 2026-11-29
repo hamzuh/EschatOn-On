@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://271uby3g20vq"]
+
+[ext_resource type="Texture2D" uid="uid://ccpl3yjkmyr4b" path="res://Art/Minigames/Sneaking/hostage/hostage.png" id="1_nqvnd"]
+[ext_resource type="Texture2D" uid="uid://daboknyncuo0y" path="res://Art/Minigames/Sneaking/hostage/success.png" id="2_mx51w"]
+[ext_resource type="Texture2D" uid="uid://jk67vp6pk1up" path="res://Art/Minigames/Sneaking/hostage/YIPPEE.png" id="3_5rorr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6m57q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_nqvnd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mx51w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5rorr")
+}],
+"loop": true,
+"name": &"yippee",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3dk0a"]
+
+[node name="Hostage" type="Area2D" unique_id=1056191579]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=894061263]
+sprite_frames = SubResource("SpriteFrames_6m57q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=269692599]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_3dk0a")
