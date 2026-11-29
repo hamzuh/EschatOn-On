@@ -41,3 +41,5 @@ MINIGAME IDEAS:
 		- Just sit and sip coffee / tea on button press
 	- Dance party
 		- Button combo to do the right moves
+	- Hit baseball in time with prompt
+	- Rorschach test
