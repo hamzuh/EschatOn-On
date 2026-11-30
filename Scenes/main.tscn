@@ -117,4 +117,6 @@ texture = SubResource("ViewportTexture_8gbba")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1816471800]
 libraries/ = SubResource("AnimationLibrary_21xkr")
 
+[node name="passorfailsfx" type="AudioStreamPlayer" parent="." unique_id=1708433962]
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

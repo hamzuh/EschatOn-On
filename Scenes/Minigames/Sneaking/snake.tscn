@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://2s54cw2y6o5p" path="res://Art/Minigames/Sneaking/snake/snake.png" id="2_lb4ys"]
 [ext_resource type="Texture2D" uid="uid://bueo6ms1es7h2" path="res://Art/Minigames/Sneaking/snake/walk1.png" id="3_moavn"]
 [ext_resource type="Texture2D" uid="uid://ot4mg5wqoh8" path="res://Art/Minigames/Sneaking/snake/walk2.png" id="4_8725g"]
+[ext_resource type="AudioStream" uid="uid://cvn0c0vcig4kh" path="res://Audio/Minigames/Sneaking/encounter.mp3" id="6_moavn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qlgep"]
 animations = [{
@@ -37,7 +38,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s60gq"]
-size = Vector2(16, 26)
+size = Vector2(16, 14)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=210928755]
 script = ExtResource("1_lb4ys")
@@ -45,8 +46,12 @@ script = ExtResource("1_lb4ys")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=441610745]
 sprite_frames = SubResource("SpriteFrames_qlgep")
 animation = &"box"
-frame_progress = 0.72040266
 offset = Vector2(0.5, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1524678328]
+position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_s60gq")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=280628186]
+stream = ExtResource("6_moavn")
+volume_db = -5.0

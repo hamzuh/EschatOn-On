@@ -6,4 +6,5 @@ func _input(event: InputEvent) -> void:
 		succeed = true
 		end()
 	else:
-		print("guh")
+		succeed = false
+		end()

@@ -4,6 +4,7 @@ extends Node
 @onready var window = $window
 @onready var positions = $Board.posArray
 @onready var viewport = $SubViewport
+@onready var passorfail = $passorfailsfx
 var pos = 0
 
 var minigames: Array[PackedScene] = [load("res://Scenes/Minigames/Sneaking/SneakingMinigame.tscn"), load("res://Scenes/Minigames/xgame.tscn"), load("res://Scenes/Minigames/ygame.tscn")]
@@ -20,6 +21,7 @@ func loadMinigame():
 	currentGame = minigames[minigameNum].instantiate()
 	currentGame.connect("result", minigameEnd)
 	viewport.add_child(currentGame)
+	viewport.handle_input_locally = true
 	if not animations.is_playing() and not on:
 		if tween:
 			tween.kill()
@@ -30,12 +32,16 @@ func loadMinigame():
 		on = !on
 	
 func minigameEnd(success):
+	viewport.handle_input_locally = false
 	if on and not animations.is_playing():
-		#if success:
+		if success:
+			passorfail.stream = load("res://Audio/pass.wav")
 			#add_child()
-			## success sprite or toggle existing sprite
-		#else:
-			## fail sprite
+			# success sprite or toggle existing sprite
+		else:
+			passorfail.stream = load("res://Audio/fail.wav")
+			# fail sprite
+		passorfail.play()
 		if tween:
 			tween.kill()
 		tween = create_tween()
@@ -49,7 +55,7 @@ func minigameEnd(success):
 		#tween.tween_property(window, "position", positions[pos], 0.6)
 		#animations.play_backwards("spinin")
 		on = !on
-		currentGame.end()
+		#currentGame.end()
 		
 		minigameNum += 1
 		if minigameNum >= minigames.size():

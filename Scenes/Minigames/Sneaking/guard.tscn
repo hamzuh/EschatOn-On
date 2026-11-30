@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dtg2dlxw1rlod"]
+
+[ext_resource type="Texture2D" uid="uid://dcac57rymo0g4" path="res://Art/Minigames/Sneaking/guard/guardback.png" id="1_32185"]
+[ext_resource type="Script" uid="uid://dsuybu8o0ue6p" path="res://Scripts/Minigames/Sneaking/guard.gd" id="1_pbvi2"]
+[ext_resource type="Texture2D" uid="uid://5audb8tavs70" path="res://Art/Minigames/Sneaking/guard/guardfront.png" id="2_pbvi2"]
+[ext_resource type="Texture2D" uid="uid://g1x1f3m43b4m" path="res://Art/Minigames/Sneaking/guard/guardside.png" id="3_l58xf"]
+[ext_resource type="AudioStream" uid="uid://daud1jrgt67qb" path="res://Audio/Minigames/Sneaking/guardthink.wav" id="5_l58xf"]
+[ext_resource type="Texture2D" uid="uid://cpe6vo6ehmaa8" path="res://Art/Minigames/Sneaking/alertexclamation.png" id="6_nhl3u"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nhl3u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_32185")
+}],
+"loop": true,
+"name": &"back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pbvi2")
+}],
+"loop": true,
+"name": &"front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_32185")
+}, {
+"duration": 4.0,
+"texture": ExtResource("3_l58xf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_pbvi2")
+}],
+"loop": false,
+"name": &"turn",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pbvi2")
+}, {
+"duration": 4.0,
+"texture": ExtResource("3_l58xf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_32185")
+}],
+"loop": false,
+"name": &"turn_back",
+"speed": 6.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1788992055]
+script = ExtResource("1_pbvi2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=487549781]
+sprite_frames = SubResource("SpriteFrames_nhl3u")
+animation = &"turn_back"
+
+[node name="turntimer" type="Timer" parent="." unique_id=107468200]
+one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=763424194]
+stream = ExtResource("5_l58xf")
+
+[node name="exclamation" type="Sprite2D" parent="." unique_id=1733773697]
+visible = false
+position = Vector2(0, -22)
+texture = ExtResource("6_nhl3u")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="timeout" from="turntimer" to="." method="_on_turntimer_timeout"]
