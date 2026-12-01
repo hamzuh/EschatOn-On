@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://4xum7537hlcx"]
+
+[ext_resource type="Script" uid="uid://brs0c7i3hlebg" path="res://Scenes/Minigames/DuckHunt/Scripts/Top Scene.gd" id="1_0c3ts"]
+[ext_resource type="PackedScene" uid="uid://dqn8nehwdna10" path="res://Scenes/Minigames/DuckHunt/Scenes/Level.tscn" id="1_65foa"]
+[ext_resource type="PackedScene" uid="uid://dt44op5yenrcb" path="res://Scenes/Minigames/DuckHunt/Scenes/Gun.tscn" id="3_cm828"]
+[ext_resource type="PackedScene" uid="uid://cc8st4jq6xvbb" path="res://Scenes/Minigames/DuckHunt/Scenes/HUD.tscn" id="4_nfeij"]
+
+[node name="Main Scene" type="Node2D" unique_id=416751552]
+texture_filter = 1
+script = ExtResource("1_0c3ts")
+
+[node name="Level" parent="." unique_id=455735446 instance=ExtResource("1_65foa")]
+position = Vector2(160, 120)
+
+[node name="Gun" parent="." unique_id=1699095919 instance=ExtResource("3_cm828")]
+
+[node name="HUD" parent="." unique_id=1733481863 instance=ExtResource("4_nfeij")]
+
+[connection signal="game_starts" from="." to="." method="_on_game_starts"]

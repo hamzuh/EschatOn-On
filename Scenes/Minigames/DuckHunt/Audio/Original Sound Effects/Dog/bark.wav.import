@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c2qxel5c0d3e7"
+path="res://.godot/imported/bark.wav-5a613a8a4d4bf216fde70cc9f23f04da.sample"
+
+[deps]
+
+source_file="res://Scenes/Minigames/DuckHunt/Audio/Original Sound Effects/Dog/bark.wav"
+dest_files=["res://.godot/imported/bark.wav-5a613a8a4d4bf216fde70cc9f23f04da.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

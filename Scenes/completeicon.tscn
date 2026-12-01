@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://cm82t170tgdrf"]
+
+[ext_resource type="Script" uid="uid://dtfuhmxqe0yqd" path="res://Scripts/completionicon.gd" id="1_glodo"]
+[ext_resource type="Texture2D" uid="uid://dbwoyr657e0uh" path="res://Art/fail.png" id="2_66bnx"]
+[ext_resource type="Texture2D" uid="uid://bp6mpkl207fub" path="res://Art/succeed.png" id="3_h1me7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hvg1t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_66bnx")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_66bnx")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_66bnx")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_66bnx")
+}],
+"loop": false,
+"name": &"fail",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_h1me7")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h1me7")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h1me7")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h1me7")
+}],
+"loop": false,
+"name": &"success",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1677255769]
+script = ExtResource("1_glodo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1300048310]
+sprite_frames = SubResource("SpriteFrames_hvg1t")
+animation = &"success"

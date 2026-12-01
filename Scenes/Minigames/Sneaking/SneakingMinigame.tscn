@@ -34,4 +34,3 @@ stream = ExtResource("6_pl8y6")
 stream = ExtResource("7_v8nxu")
 
 [connection signal="body_entered" from="hostage" to="." method="_on_static_body_2d_body_entered"]
-[connection signal="finished" from="gameover" to="." method="_on_gameover_finished"]

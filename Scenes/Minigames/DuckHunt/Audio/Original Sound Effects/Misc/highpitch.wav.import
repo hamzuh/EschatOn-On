@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://t1c06gnlvlwq"
+path="res://.godot/imported/highpitch.wav-ddbc778b6f955709e67ec26db328fc6b.sample"
+
+[deps]
+
+source_file="res://Scenes/Minigames/DuckHunt/Audio/Original Sound Effects/Misc/highpitch.wav"
+dest_files=["res://.godot/imported/highpitch.wav-ddbc778b6f955709e67ec26db328fc6b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

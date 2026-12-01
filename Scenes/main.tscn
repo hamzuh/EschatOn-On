@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cjphi45y8mxio" path="res://Scripts/mainloop.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://dql4ookife4l7" path="res://Scenes/board.tscn" id="1_jjgbg"]
+[ext_resource type="AudioStream" uid="uid://cp7v7ep6ags6t" path="res://Audio/Music/flashpunch.mp3" id="3_8gbba"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_8gbba"]
 viewport_path = NodePath("SubViewport")
@@ -61,6 +62,20 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0, 0), Vector2(0.8, 0.8), Vector2(0.6, 0.6), Vector2(1, 1)]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"flashfx"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_8gbba"]
 resource_name = "spinout"
@@ -103,6 +118,8 @@ script = ExtResource("1_bo1nx")
 
 [node name="Board" parent="." unique_id=2144144565 instance=ExtResource("1_jjgbg")]
 
+[node name="Completion Icons" type="Node2D" parent="." unique_id=380717624]
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=262127176]
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=329862113]
@@ -118,5 +135,10 @@ texture = SubResource("ViewportTexture_8gbba")
 libraries/ = SubResource("AnimationLibrary_21xkr")
 
 [node name="passorfailsfx" type="AudioStreamPlayer" parent="." unique_id=1708433962]
+
+[node name="backgroundmusic" type="AudioStreamPlayer" parent="." unique_id=1045132619]
+stream = ExtResource("3_8gbba")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
