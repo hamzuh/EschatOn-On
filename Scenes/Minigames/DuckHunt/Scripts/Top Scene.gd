@@ -26,8 +26,6 @@ func _ready():
 	
 # Exits game on Esc press
 func _input(event):
-	if event.is_action_pressed("ui_cancel"):
-		get_tree().quit()
 	if event.is_action_pressed("ui_accept") && not running:
 		game_starts.emit()
 

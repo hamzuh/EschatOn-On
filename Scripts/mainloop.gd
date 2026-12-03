@@ -106,6 +106,8 @@ func minigameEnd(success):
 func _input(event: InputEvent) -> void:
 	if on:
 		viewport.push_input(event)
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().quit()
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "spinin":
