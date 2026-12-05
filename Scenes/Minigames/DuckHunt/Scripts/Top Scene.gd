@@ -23,11 +23,13 @@ signal game_starts
 # Hides mouse
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	#await get_tree().create_timer(1.0).timeout
+	game_starts.emit()
 	
 # Exits game on Esc press
-func _input(event):
-	if event.is_action_pressed("ui_accept") && not running:
-		game_starts.emit()
+#func _input(event):
+	#if event.is_action_pressed("ui_accept") && not running:
+		#game_starts.emit()
 
 func _on_duck_died():
 	score += 1

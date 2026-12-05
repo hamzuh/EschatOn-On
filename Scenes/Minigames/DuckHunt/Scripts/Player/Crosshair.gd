@@ -11,7 +11,8 @@ func _ready():
 	get_parent().game_starts.connect(_on_start)
 	
 func _process(delta):
-	self.position = self.get_global_mouse_position()
+	self.position = (Input.get_vector("lsleft", "lsright", "lsup", "lsdown") * Vector2(160, 120)) + Vector2(160, 120)
+	#self.position = self.get_global_mouse_position()
 	
 func _input(event):
 	if event.is_action_pressed("Shoot") && canshoot:
